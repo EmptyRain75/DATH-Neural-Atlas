@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore the relationships between six neural network architectures in an interactive graph.">
+  <title>Architecture Graph — neural.atlas</title>
+  <script>try { if (localStorage.getItem('neural_atlas_theme') === 'light') document.documentElement.classList.remove('dark'); } catch {}</script>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script type="module" src="assets/js/site.js"></script>
+  <script type="module" src="assets/js/network.js"></script>
+  <script type="module" src="assets/js/graph.js"></script>
+  <script type="module" src="assets/js/graph-page.js"></script>
+</head>
+<body>
+  <canvas id="starfield-canvas" aria-hidden="true"></canvas>
+  <header class="site-header"><div class="nav-wrap">
+    <a class="brand" href="index.html"><span class="brand-dot"></span><span>neural.atlas</span></a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a class="nav-link" data-nav="index" href="index.html">Index</a><a class="nav-link" data-nav="graph" href="graph.html">Graph</a>
+      <span class="nav-divider" aria-hidden="true"></span><a class="github-link" href="https://github.com/EmptyRain75/mnist-ai-classifier" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      <button class="icon-button" type="button" data-theme-toggle aria-label="Switch theme">☼</button>
+    </nav>
+  </div></header>
+  <main class="container-wide">
+    <section class="page-intro">
+      <p class="eyebrow">Atlas map · Relationship view</p>
+      <h1>Architecture<br><em>constellation.</em></h1>
+      <p>These connections describe shared ideas, design contrasts, and transfers across domains — not a strict historical family tree. Drag the nodes, hover to inspect a connection, and click a model to open its notes.</p>
+    </section>
+    <section aria-label="Interactive architecture relationship graph">
+      <div class="graph-legend">
+        <span class="legend-item"><i class="legend-line"></i> Model relationship</span>
+        <span class="legend-item"><i class="legend-line dashed"></i> Shared concept</span>
+        <span class="legend-item">● Model node</span><span class="legend-item">· Concept node</span>
+      </div>
+      <div class="graph-full-wrap" data-graph-shell>
+        <canvas class="graph-canvas" data-atlas-graph data-graph-mode="full" aria-label="Interactive graph with model nodes and shared concept nodes. Drag nodes, hover to highlight connections, and click a model to open its page."></canvas>
+      </div>
+      <div class="graph-instructions"><span>Drag · hover · click</span><span>Use the model index below as a keyboard-accessible alternative.</span></div>
+    </section>
+    <section class="section">
+      <div class="section-heading"><div><span class="section-kicker">Connections explained</span><h2>How the ideas relate</h2></div><p>Not all links mean direct lineage</p></div>
+      <div class="relationship-list" id="relationship-list"></div>
+    </section>
+    <section class="section">
+      <div class="section-heading"><div><span class="section-kicker">Browse by architecture</span><h2>Model index</h2></div><p>Six dedicated field notes</p></div>
+      <div class="connected-grid" id="graph-accessible-models"></div>
+    </section>
+  </main>
+  <footer class="site-footer"><span>neural.atlas · static GitHub Pages edition</span><span>Connection map · interactive canvas</span></footer>
+  <div class="toast" data-toast role="status" aria-live="polite"></div>
+</body>
+</html>

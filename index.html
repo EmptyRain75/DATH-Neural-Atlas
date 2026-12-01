@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080a0f">
+  <meta name="description" content="An interactive field guide to Softmax, MLP, CNN, Vision Transformer, BERT, and ConvNeXt architectures.">
+  <title>neural.atlas — AI Architectures Field Notes</title>
+  <script>try { if (localStorage.getItem('neural_atlas_theme') === 'light') document.documentElement.classList.remove('dark'); } catch {}</script>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script type="module" src="assets/js/site.js"></script>
+  <script type="module" src="assets/js/network.js"></script>
+  <script type="module" src="assets/js/graph.js"></script>
+  <script type="module" src="assets/js/index-page.js"></script>
+</head>
+<body>
+  <canvas id="starfield-canvas" aria-hidden="true"></canvas>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="index.html"><span class="brand-dot"></span><span>neural.atlas</span></a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a class="nav-link" data-nav="index" href="index.html">Index</a>
+        <a class="nav-link" data-nav="graph" href="graph.html">Graph</a>
+        <span class="nav-divider" aria-hidden="true"></span>
+        <a class="github-link" href="https://github.com/EmptyRain75/mnist-ai-classifier" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <button class="icon-button" type="button" data-theme-toggle aria-label="Switch theme" title="Switch theme">☼</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Field notes · Deep learning architectures</p>
+          <h1 class="serif">Architectures<br><em>I've learned.</em></h1>
+          <p class="hero-copy">A visual notebook tracing a path from linear class scores to nonlinear feature learning, spatial convolutions, and global attention — with two related branches along the way.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="models/softmax.html">Start with Softmax <span>→</span></a>
+            <a class="btn" href="graph.html">Explore the graph <span>↗</span></a>
+          </div>
+          <div class="stat-row" aria-label="Atlas contents">
+            <div class="stat"><strong>06</strong><span>Architectures</span></div><span class="stat-sep"></span>
+            <div class="stat"><strong>02</strong><span>Learning branches</span></div><span class="stat-sep"></span>
+            <div class="stat"><strong>06</strong><span>Browser demos</span></div>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="Abstract diagram of connected neural architecture nodes">
+          <div class="hero-orbit">
+            <svg viewBox="0 0 430 340" role="img" aria-labelledby="orbit-title orbit-desc">
+              <title id="orbit-title">Architecture constellation</title>
+              <desc id="orbit-desc">Six connected nodes representing Softmax, MLP, CNN, ViT, BERT, and ConvNeXt.</desc>
+              <path class="orbit-link" d="M65 210 L145 248 L230 188 L340 113 M230 188 L348 254 M200 82 L340 113 M200 82 L230 188" fill="none"/>
+              <path class="orbit-link" d="M65 210 Q170 45 340 113 M145 248 Q255 332 348 254" fill="none"/>
+              <circle class="orbit-node soft" cx="65" cy="210" r="6"/><circle class="orbit-node" cx="145" cy="248" r="5"/>
+              <circle class="orbit-node" cx="230" cy="188" r="8"/><circle class="orbit-node" cx="340" cy="113" r="8"/>
+              <circle class="orbit-node" cx="200" cy="82" r="6"/><circle class="orbit-node" cx="348" cy="254" r="6"/>
+              <circle class="orbit-pulse" cx="173" cy="232" r="3"/><circle class="orbit-pulse" cx="286" cy="148" r="3" style="animation-delay:1.2s"/>
+              <text class="orbit-label" x="65" y="234" text-anchor="middle">Softmax</text>
+              <text class="orbit-label" x="145" y="273" text-anchor="middle">MLP</text>
+              <text class="orbit-label" x="230" y="213" text-anchor="middle">CNN</text>
+              <text class="orbit-label" x="340" y="91" text-anchor="middle">ViT</text>
+              <text class="orbit-label" x="200" y="61" text-anchor="middle">BERT</text>
+              <text class="orbit-label" x="348" y="279" text-anchor="middle">ConvNeXt</text>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="core-heading">
+        <div class="section-heading">
+          <div><span class="section-kicker">01 — 04 · Main sequence</span><h2 id="core-heading">Core progression</h2></div>
+          <p>Softmax → MLP → CNN → ViT</p>
+        </div>
+        <div class="model-grid" id="core-models"></div>
+      </section>
+
+      <section class="section" aria-labelledby="extra-heading">
+        <div class="section-heading">
+          <div><span class="section-kicker">05 — 06 · Related architectures</span><h2 id="extra-heading">Explore the branches</h2></div>
+          <p>Language · Modern vision</p>
+        </div>
+        <p class="extra-note">BERT shows the encoder-only Transformer in language. ConvNeXt revisits convolutional design with ideas that became prominent in the Vision Transformer era.</p>
+        <div class="model-grid extra-grid" id="extra-models"></div>
+      </section>
+
+      <section class="graph-preview" aria-labelledby="preview-heading">
+        <div class="graph-preview-head">
+          <div><span class="section-kicker">A map of ideas</span><h2 id="preview-heading">Where the architectures meet</h2></div>
+          <a class="btn btn-quiet" href="graph.html">Open full graph ↗</a>
+        </div>
+        <p class="graph-preview-copy">Drag a model node to rearrange the constellation. Hover to trace direct relationships; select a model to open its field notes.</p>
+        <div class="graph-canvas-wrap" data-graph-shell>
+          <canvas class="graph-canvas" data-atlas-graph data-graph-mode="mini" aria-label="Interactive graph of the six model architectures. Drag nodes, hover for connected nodes, and click a node to open its page."></canvas>
+        </div>
+        <div class="graph-node-list" id="graph-model-links" aria-label="Model pages"></div>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer"><span>neural.atlas · static GitHub Pages edition</span><span>Architecture notes · shapes · code · demos</span></footer>
+  <div class="toast" data-toast role="status" aria-live="polite"></div>
+</body>
+</html>
